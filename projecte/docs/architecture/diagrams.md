@@ -1,38 +1,24 @@
-+-----------------------------------------------------------------------+
-| 1. INTERFÍCIE DE TERMINAL (UI) — Únics mètodes amb codis ANSI         |
-|   [Colors i Badges]  [Missatges: titol, ok, error, avis, pregunta...] |
-|   [Taules i Targetes: mostrarTargetes, mostrarTaula, imprimirTiquet]  |
-+-----------------------------------------------------------------------+
-^
-|
-+-----------------------------------------------------------------------+
-| 2. NAVEGACIÓ I MÒDULS DE NEGOCI                                       |
-|   [main: mostrarCapcaleraPrincipal, mostrarResumGeneral,              |
-|          mostrarMenuPrincipal]                                        |
-|      |---> [Mòdul Clients: menuClients, llistar, gestionar,           |
-|      |      modificar, eliminar, donarAlta]                           |
-|      |---> [Mòdul Productes: menuProductes, llistar, gestionar,       |
-|      |      modificar, reposarEstoc, eliminar, donarAlta]             |
-|      +---> [Mòdul Vendes: menuVendes, mostrarEstadistiques, llistar,  |
-|             cercar, registrarVenda]                                   |
-+-----------------------------------------------------------------------+
-|
-v
-+-----------------------------------------------------------------------+
-| 3. ESTRUCTURES DE DADES EN MEMÒRIA (Vectors Paral·lels, màx. 50)      |
-|   [Vectors Clients: clientIds, clientNoms, clientEmails,              |
-|    clientTelefons, clientActius, clientCount]                         |
-|   [Vectors Productes: producteIds, producteNoms, producteCategories,  |
-|    productePreus, producteEstoc, producteCount]                       |
-|   [Vectors Vendes: vendaIds, vendaClientIds, vendaProducteIds,        |
-|    vendaQuantitats, vendaTotals, vendaDates, vendaCount]              |
-|   [Cerca i Alta: cercarIndexClientPerId, cercarIndexProductePerId,    |
-|    afegirClient, afegirProducte, afegirVenda]                         |
-+-----------------------------------------------------------------------+
-^
-|
-+-----------------------------------------------------------------------+
-| 4. PERSISTÈNCIA I DADES BASE                                          |
-|   [inicialitzarDadesBase]   [guardarDadesFitxer / carregarDadesFitxer]|
-|                                         <---> [(dades_botiga.txt)]    |
-+-----------------------------------------------------------------------+
+```text
++----------------------------------+         +------------------------------------+
+|              CLIENT              |         |               VENDA                |
++----------------------------------+         +------------------------------------+
+| PK int     clientIds (101..)     | 1    0..* | PK int    vendaIds (1001..)      |
+|    String  clientNoms            |--------<| FK int    vendaClientIds           |
+|    String  clientEmails          | realitza| FK int    vendaProducteIds         |
+|    String  clientTelefons        |         |    int    vendaQuantitats          |
+|    boolean clientActius          |         |    double vendaTotals              |
++----------------------------------+         |    String vendaDates (AAAA-MM-DD)  |
+                                             +------------------------------------+
+                                                               ^ 0..*
+                                                               | inclou
+                                                               | 1
+                                             +------------------------------------+
+                                             |              PRODUCTE              |
+                                             +------------------------------------+
+                                             | PK int    producteIds (1..)        |
+                                             |    String producteNoms             |
+                                             |    String producteCategories       |
+                                             |    double productePreus            |
+                                             |    int    producteEstoc            |
+                                             +------------------------------------+
+```
